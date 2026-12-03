@@ -98,7 +98,7 @@ for i in range (len(arr)):
     while queue and queue[0] <= i - k:
         queue.popleft()
     
-    while queue and arr[queue[0]]<arr[i]:
+    while queue and arr[queue[-1]]<arr[i]:
         queue.pop()
     queue.append(i)
 
