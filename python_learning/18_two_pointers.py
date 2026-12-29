@@ -139,15 +139,16 @@ print(value)            # complexity O(n) . space complexity : O(1)
 # arr = [0, 1, 0, 3, 12]
 # [1,3,12,0,0]
 
-arr = [0,1,0,3,12]
+arr =  [0, 1, 0, 3, 12]
+
 left = 0
-right = 1
-target = 0
-for right in range(1,len(arr)):
-    if arr[left]!=target or arr[right]!=target:
-        arr[left],arr[right]=arr[right],arr[left]
+
+for right in range(len(arr)):
+    if arr[right]!=0:
+        arr[left],arr[right] = arr[right],arr[left]
         left+=1
-print(arr)              # complexity : O(n). space complexity : O(1)
+    
+print(arr)             # complexity : O(n). space complexity : O(1)
 
 
 # water container problem:
