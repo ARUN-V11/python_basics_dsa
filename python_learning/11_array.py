@@ -60,6 +60,35 @@ for i in range(1,len(arr)):
         second=arr[i]
 print("second largest: ",second) # complexity o(n) space complexity : o(1)
 
+
+# second largest interview method.
+
+# arr = [12, 35, 1, 10, 34, 1]
+# arr = [10, 10, 10]
+arr = [10, 10, 9]
+# arr = [5, 5, 5, 5]
+
+
+def second_largest(arr):
+    largest = float('-inf')
+    second = float('-inf')
+
+
+    for i in arr:
+        if i > largest:
+            second = largest
+            largest = i
+        elif i < largest and i > second:
+            second = i
+        
+    if second == float('-inf'):
+        return -1
+        
+    return second
+
+print(second_largest(arr))      # complexity : O(n) , space complexity : (1)
+
+
 # running sum concept: arr = [1, 2, 3, 4] , output =[1,3,6,10]
 
 arr = [1, 2, 3, 4]
