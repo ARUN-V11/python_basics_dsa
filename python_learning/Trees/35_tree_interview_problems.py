@@ -333,3 +333,55 @@ root.right.right = Node(9)
 
 result = BST(root)
 print(result)                   # complexity : O(n), space complexity : O(h)
+
+
+# Lowest common ancestor:
+
+"""
+           10
+         /    \
+        5      15
+       / \
+      3   7
+         / \
+        6   8
+
+
+p = 6
+q = 8
+
+output : 7
+
+"""
+
+class Node:
+    def __init__(self,data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+def LCA(root,p,q):
+    if root is None:
+        return None
+        
+    if p < root.data and q < root.data:
+        return LCA(root.left,p,q)
+        
+    elif p > root.data and q > root.data:
+        return LCA(root.right,p,q)
+        
+    else:
+        return root
+        
+
+root = Node(10)
+root.left = Node(5)
+root.right = Node(15)
+root.left.left = Node(3)
+root.left.right = Node(7)
+root.left.right.left = Node(6)
+root.left.right.right = Node(8)
+
+p = 6 
+q = 8
+print(LCA(root,p,q))        # complexity : O(n) , space complexity : O(h)
