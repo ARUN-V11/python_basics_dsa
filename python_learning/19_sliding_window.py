@@ -66,7 +66,7 @@ Last Starting Index = len(arr) - k
 arr = [2,1,5,1,3,2]
 k = 3
 sum = 0
-max_value = 0
+min_value = 0
 for i in range(k):
     sum+=arr[i]
 min_value=sum
